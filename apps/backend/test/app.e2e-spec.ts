@@ -44,4 +44,11 @@ describe('CalculatorController (e2e)', () => {
         expect(body.message).toBe('Division by zero');
       });
   });
+
+  it('GET /health returns 200 and { status: "ok" }', () => {
+    return request(app.getHttpServer())
+      .get('/health')
+      .expect(200)
+      .expect({ status: 'ok' });
+  });
 });
